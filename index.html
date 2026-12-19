@@ -248,18 +248,18 @@
           </div>
         </div>
 
-        <!-- Coluna Direita: Smartphone Mockup Interativo (Tema Claro) -->
-        <div id="simulacao" class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[340px] animate-float">
+        <!-- Coluna Direita: Smartphone com Telas Reais do App -->
+        <div id="simulacao" class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-[310px] animate-float">
             <div class="absolute -inset-3 bg-gradient-to-tr from-sky-300/40 via-blue-200/30 to-indigo-300/40 rounded-[3rem] blur-2xl"></div>
 
             <!-- Moldura do Celular -->
             <div class="relative bg-slate-900 border-[6px] border-slate-800 rounded-[2.75rem] shadow-2xl overflow-hidden">
               <!-- Barra Superior / Notch -->
-              <div class="bg-slate-900 pt-3 pb-2 px-6 flex items-center justify-between text-[11px] font-mono text-slate-300">
+              <div class="bg-slate-900 pt-2.5 pb-1.5 px-6 flex items-center justify-between text-[11px] font-mono text-slate-300">
                 <span>09:41</span>
-                <div class="w-24 h-5 bg-black rounded-full flex items-center justify-end px-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <div class="w-20 h-4 bg-black rounded-full flex items-center justify-end px-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 </div>
                 <div class="flex items-center gap-1">
                   <i data-lucide="wifi" class="w-3 h-3 text-sky-400"></i>
@@ -267,51 +267,25 @@
                 </div>
               </div>
 
-              <!-- Tela Interna do App (Identidade Clara do Guia Fácil) -->
-              <div class="bg-gradient-to-b from-[#EAF6FD] to-white p-4 min-h-[480px] flex flex-col justify-between">
-                <div>
-                  <!-- Cabeçalho App -->
-                  <div class="flex items-center justify-between mb-3">
-                    <div>
-                      <span class="text-[10px] font-mono text-brand-primary font-semibold uppercase tracking-wider">Uniprotel Field Tool</span>
-                      <h3 class="font-display font-bold text-base text-brand-navy">Guia Fácil Técnico</h3>
-                    </div>
-                    <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-100 text-emerald-700 border border-emerald-200">OFFLINE OK</span>
-                  </div>
-
-                  <!-- Barra de Busca Simulada -->
-                  <div class="relative mb-3">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input id="phone-search" type="text" readonly value="Central HDL / Fechadura"
-                           class="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-700 shadow-sm focus:outline-none" />
-                  </div>
-
-                  <!-- Abas Interativas do Simulador -->
-                  <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 mb-3">
-                    <button onclick="switchPhoneTab('codigos')" id="tab-btn-codigos" class="phone-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-brand-primary text-white shadow-sm transition-all">
-                      Códigos
-                    </button>
-                    <button onclick="switchPhoneTab('esquemas')" id="tab-btn-esquemas" class="phone-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-brand-navy transition-all">
-                      Esquemas
-                    </button>
-                    <button onclick="switchPhoneTab('diagnostico')" id="tab-btn-diagnostico" class="phone-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-brand-navy transition-all">
-                      Defeitos
-                    </button>
-                  </div>
-
-                  <!-- Conteúdo Dinâmico da Tela -->
-                  <div id="phone-screen-content" class="space-y-2.5 text-left">
-                    <!-- Preenchido via JS -->
-                  </div>
-                </div>
-
-                <!-- Rodapé Interativo do Celular -->
-                <div class="pt-3 mt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500">
-                  <span>Toque nas abas acima para testar</span>
-                  <span class="text-brand-primary font-mono font-semibold">v.Atualizada</span>
-                </div>
+              <!-- Print Real do App -->
+              <div class="relative bg-white overflow-hidden">
+                <img id="app-screenshot" src="tela-inicio.png" alt="Tela real do app Guia Fácil"
+                     class="w-full h-[520px] object-cover object-top transition-opacity duration-300" />
               </div>
             </div>
+          </div>
+
+          <!-- Abas para trocar os prints reais -->
+          <div class="mt-5 grid grid-cols-3 gap-1.5 bg-white/90 p-1.5 rounded-2xl border border-slate-200 shadow-sm w-full max-w-[310px]">
+            <button onclick="switchPhoneTab('inicio')" id="tab-btn-inicio" class="phone-tab-btn py-2 px-2 rounded-xl text-xs font-semibold bg-brand-primary text-white shadow-sm transition-all">
+              Início
+            </button>
+            <button onclick="switchPhoneTab('codigos')" id="tab-btn-codigos" class="phone-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-brand-navy transition-all">
+              Códigos
+            </button>
+            <button onclick="switchPhoneTab('esquemas')" id="tab-btn-esquemas" class="phone-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-brand-navy transition-all">
+              Esquemas
+            </button>
           </div>
         </div>
 
@@ -459,6 +433,7 @@
       <!-- Timeline de Atualizações -->
       <div id="updates-timeline" class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-brand-primary before:via-slate-200 before:to-transparent">
       </div>
+
     </div>
   </section>
 
@@ -553,79 +528,7 @@
   </footer>
 
   <!-- =========================================================
-       MODAL GERADOR DE NOVA ATUALIZAÇÃO (PARA O DESENVOLVEDOR)
-  ========================================================== -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="font-display font-bold text-lg text-brand-navy flex items-center gap-2">
-          <i data-lucide="code-2" class="w-5 h-5 text-brand-primary"></i>
-          <span>Adicionar Atualização ao Site</span>
-        </h3>
-        <button onclick="toggleAdminModal(false)" class="text-slate-400 hover:text-slate-700 p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Preencha os dados da nova versão que você subiu nas lojas. Você pode visualizar na hora e copiar o bloco pronto para colar no array <code class="text-brand-primary font-semibold">UPDATES_DATA</code> deste arquivo HTML.
-      </p>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs text-slate-700 font-medium mb-1">Versão (ex: v1.8.0)</label>
-          <input id="upd-version" type="text" placeholder="v1.8.0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-700 font-medium mb-1">Plataforma</label>
-          <select id="upd-platform" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900">
-            <option value="both">Android & iOS</option>
-            <option value="android">Somente Android</option>
-            <option value="ios">Somente iOS</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs text-slate-700 font-medium mb-1">Data</label>
-          <input id="upd-date" type="text" placeholder="Dezembro 2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-700 font-medium mb-1">Selo</label>
-          <select id="upd-tag" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900">
-            <option value="Novo">Novo</option>
-            <option value="Melhoria">Melhoria</option>
-            <option value="Correção">Correção</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs text-slate-700 font-medium mb-1">Título da Atualização</label>
-        <input id="upd-title" type="text" placeholder="Ex: Novos manuais de centrais HDL e busca otimizada" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900" />
-      </div>
-
-      <div>
-        <label class="block text-xs text-slate-700 font-medium mb-1">Itens da Atualização (um por linha)</label>
-        <textarea id="upd-items" rows="3" placeholder="Adicionado esquema de ligação do porteiro X&#10;Melhoria na velocidade da busca offline" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900"></textarea>
-      </div>
-
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <button onclick="previewAndCopyUpdate()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-primary to-brand-navy hover:brightness-105 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
-          <i data-lucide="copy" class="w-4 h-4"></i>
-          <span>Adicionar na Tela & Copiar Código</span>
-        </button>
-      </div>
-
-      <div id="copy-feedback" class="hidden text-center text-xs text-emerald-700 font-medium bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-3">
-        Atualização exibida na página e código JSON copiado! Cole no início de <code>UPDATES_DATA</code> no HTML para salvar permanentemente.
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       JAVASCRIPT: DADOS, QR CODES, SIMULADOR & ANIMAÇÕES
+       JAVASCRIPT: DADOS, QR CODES, PRINTS REAIS & ANIMAÇÕES
   ========================================================== -->
   <script>
     /*
@@ -673,66 +576,24 @@
       }
     ];
 
-    const PHONE_TABS_DATA = {
-      codigos: `
-        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-brand-navy">Programação de Ramal</span>
-            <span class="text-[10px] font-mono text-slate-400">Passo 1</span>
-          </div>
-          <div class="bg-sky-50 rounded-lg p-2 font-mono text-xs text-brand-primary font-semibold border border-sky-200">
-            11 + [Nº Ramal] + #
-          </div>
-          <p class="text-[11px] text-slate-500">Aguarde 2 bipes longos de confirmação na central.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-brand-navy">Tempo de Fechadura</span>
-            <span class="text-[10px] font-mono text-slate-400">Passo 2</span>
-          </div>
-          <div class="bg-emerald-50 rounded-lg p-2 font-mono text-xs text-emerald-700 font-semibold border border-emerald-200">
-            22 + [01 a 10 seg] + #
-          </div>
-          <p class="text-[11px] text-slate-500">Padrão de fábrica: 02 segundos de acionamento.</p>
-        </div>
-      `,
-      esquemas: `
-        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm">
-          <span class="text-[11px] font-bold text-brand-navy block">Bornes Porteiro / Fechadura</span>
-          <div class="space-y-1.5 text-[11px] font-mono">
-            <div class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-200">
-              <span class="text-slate-700 font-semibold">FF / FA</span>
-              <span class="text-brand-primary">Saída Fechadura 12V</span>
-            </div>
-            <div class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-200">
-              <span class="text-slate-700 font-semibold">BOT / GND</span>
-              <span class="text-emerald-700">Botoeira NA (Pulso)</span>
-            </div>
-            <div class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-200">
-              <span class="text-slate-700 font-semibold">L1 / L2</span>
-              <span class="text-brand-navy">Linha de Áudio / Dados</span>
-            </div>
-          </div>
-        </div>
-      `,
-      diagnostico: `
-        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm">
-          <div class="flex items-center gap-1.5 text-rose-600 text-[11px] font-bold">
-            <span>Sintoma: Fechadura não atraca</span>
-          </div>
-          <ul class="text-[11px] text-slate-600 space-y-1.5 list-disc pl-4">
-            <li>Medir tensão nos bornes FA/FF durante o pulso (mín. 11V DC).</li>
-            <li>Verificar bitola do cabo (usar mínimo 1,5mm² acima de 20m).</li>
-            <li>Testar bobina da fechadura diretamente na fonte auxiliar.</li>
-          </ul>
-        </div>
-      `
+    /*
+     * Suba essas 3 imagens no repositório guiafacil-site
+     * (ou troque os nomes abaixo pelos nomes exatos dos seus prints).
+     */
+    const APP_SCREENS = {
+      inicio: 'tela-inicio.png',
+      codigos: 'tela-codigos.png',
+      esquemas: 'tela-esquemas.png'
     };
 
     function switchPhoneTab(tabKey) {
-      const container = document.getElementById('phone-screen-content');
-      if (container && PHONE_TABS_DATA[tabKey]) {
-        container.innerHTML = PHONE_TABS_DATA[tabKey];
+      const img = document.getElementById('app-screenshot');
+      if (img && APP_SCREENS[tabKey]) {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = APP_SCREENS[tabKey];
+          img.style.opacity = '1';
+        }, 150);
       }
 
       document.querySelectorAll('.phone-tab-btn').forEach(btn => {
@@ -821,46 +682,6 @@
       renderUpdates(platform);
     }
 
-    function toggleAdminModal(show) {
-      const modal = document.getElementById('admin-modal');
-      if (!modal) return;
-      if (show) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function previewAndCopyUpdate() {
-      const version = document.getElementById('upd-version').value.trim() || 'v1.8.0';
-      const platform = document.getElementById('upd-platform').value;
-      const date = document.getElementById('upd-date').value.trim() || 'Nova Versão';
-      const tag = document.getElementById('upd-tag').value;
-      const title = document.getElementById('upd-title').value.trim() || 'Novos recursos e melhorias técnicas';
-      const rawItems = document.getElementById('upd-items').value.trim();
-      const items = rawItems
-        ? rawItems.split('\n').map(line => line.trim()).filter(Boolean)
-        : ['Adicionados novos códigos de programação e esquemas de ligação.'];
-
-      const newObj = { version, platform, date, tag, title, items };
-      UPDATES_DATA.unshift(newObj);
-      renderUpdates('all');
-
-      const snippet = JSON.stringify(newObj, null, 2) + ',';
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = snippet;
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {}
-      document.body.removeChild(tempTextArea);
-
-      document.getElementById('copy-feedback').classList.remove('hidden');
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       if (typeof lucide !== 'undefined') {
         lucide.createIcons();
@@ -876,7 +697,6 @@
       document.getElementById('qr-appstore').src =
         'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(appStoreUrl);
 
-      switchPhoneTab('codigos');
       renderUpdates('all');
 
       const menuBtn = document.getElementById('mobile-menu-btn');
